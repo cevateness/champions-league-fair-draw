@@ -1,0 +1,589 @@
+{
+  "artifact_version": "1.0",
+  "comparison": "three-season directed-fixture repeat robustness",
+  "inputs": {
+    "baseline_headline": "results/headline_results.json",
+    "three_season_rule_headline": "results/robustness/three_season_repeat/headline_results.json"
+  },
+  "scenario_rule": {
+    "three_season_directed_repeat_rule_enabled": true,
+    "forbidden_directed_fixture_count": 2
+  },
+  "metric_comparison": [
+    {
+      "key": "official_worst_xpts",
+      "label": "Official worst xPts distortion",
+      "unit": "xPts",
+      "baseline": 1.1210200180360275,
+      "three_season_rule": 1.1210200180360292,
+      "difference": 1.7763568394002505e-15,
+      "publication_decimals": 2,
+      "baseline_publication_rounded": 1.12,
+      "three_season_rule_publication_rounded": 1.12,
+      "publication_rounded_unchanged": true
+    },
+    {
+      "key": "random_valid_median_worst_xpts",
+      "label": "Random-valid median worst distortion",
+      "unit": "xPts",
+      "baseline": 1.3418858954240331,
+      "three_season_rule": 1.330457148335971,
+      "difference": -0.011428747088062075,
+      "publication_decimals": 2,
+      "baseline_publication_rounded": 1.34,
+      "three_season_rule_publication_rounded": 1.33,
+      "publication_rounded_unchanged": false
+    },
+    {
+      "key": "best_found_worst_xpts",
+      "label": "Best-found worst xPts distortion",
+      "unit": "xPts",
+      "baseline": 0.12310769161583757,
+      "three_season_rule": 0.1456565332503299,
+      "difference": 0.022548841634492334,
+      "publication_decimals": 2,
+      "baseline_publication_rounded": 0.12,
+      "three_season_rule_publication_rounded": 0.15,
+      "publication_rounded_unchanged": false
+    },
+    {
+      "key": "official_mean_xpts",
+      "label": "Official mean xPts distortion",
+      "unit": "xPts",
+      "baseline": 0.4899444050489671,
+      "three_season_rule": 0.48983989820099055,
+      "difference": -0.00010450684797652654,
+      "publication_decimals": 2,
+      "baseline_publication_rounded": 0.49,
+      "three_season_rule_publication_rounded": 0.49,
+      "publication_rounded_unchanged": true
+    },
+    {
+      "key": "best_found_mean_xpts",
+      "label": "Best-found mean xPts distortion",
+      "unit": "xPts",
+      "baseline": 0.05922844319361795,
+      "three_season_rule": 0.07251100547761556,
+      "difference": 0.013282562283997615,
+      "publication_decimals": 2,
+      "baseline_publication_rounded": 0.06,
+      "three_season_rule_publication_rounded": 0.07,
+      "publication_rounded_unchanged": false
+    },
+    {
+      "key": "official_worst_outcome_pp",
+      "label": "Official worst outcome distortion",
+      "unit": "percentage_points",
+      "baseline": 11.239749999999999,
+      "three_season_rule": 11.308750000000009,
+      "difference": 0.06900000000000972,
+      "publication_decimals": 1,
+      "baseline_publication_rounded": 11.2,
+      "three_season_rule_publication_rounded": 11.3,
+      "publication_rounded_unchanged": false
+    },
+    {
+      "key": "random_valid_median_worst_outcome_pp",
+      "label": "Random-valid median worst outcome distortion",
+      "unit": "percentage_points",
+      "baseline": 14.984666666666675,
+      "three_season_rule": 15.106333333333335,
+      "difference": 0.12166666666666082,
+      "publication_decimals": 1,
+      "baseline_publication_rounded": 15.0,
+      "three_season_rule_publication_rounded": 15.1,
+      "publication_rounded_unchanged": false
+    },
+    {
+      "key": "best_found_worst_outcome_pp",
+      "label": "Best-found worst outcome distortion",
+      "unit": "percentage_points",
+      "baseline": 2.29458333333331,
+      "three_season_rule": 2.364916666666666,
+      "difference": 0.07033333333335579,
+      "publication_decimals": 1,
+      "baseline_publication_rounded": 2.3,
+      "three_season_rule_publication_rounded": 2.4,
+      "publication_rounded_unchanged": false
+    },
+    {
+      "key": "official_mean_outcome_pp",
+      "label": "Official mean outcome distortion",
+      "unit": "percentage_points",
+      "baseline": 5.103548611111105,
+      "three_season_rule": 5.082071759259256,
+      "difference": -0.021476851851848444,
+      "publication_decimals": 1,
+      "baseline_publication_rounded": 5.1,
+      "three_season_rule_publication_rounded": 5.1,
+      "publication_rounded_unchanged": true
+    },
+    {
+      "key": "best_found_mean_outcome_pp",
+      "label": "Best-found mean outcome distortion",
+      "unit": "percentage_points",
+      "baseline": 0.954666666666657,
+      "three_season_rule": 1.0164513888888866,
+      "difference": 0.06178472222222964,
+      "publication_decimals": 1,
+      "baseline_publication_rounded": 1.0,
+      "three_season_rule_publication_rounded": 1.0,
+      "publication_rounded_unchanged": true
+    },
+    {
+      "key": "cap_0_30_median_alternatives",
+      "label": "±0.30 median alternatives",
+      "unit": "opponents_per_slot",
+      "baseline": 8.0,
+      "three_season_rule": 8.0,
+      "difference": 0.0,
+      "publication_decimals": 0,
+      "baseline_publication_rounded": 8.0,
+      "three_season_rule_publication_rounded": 8.0,
+      "publication_rounded_unchanged": true
+    },
+    {
+      "key": "cap_0_30_p10_alternatives",
+      "label": "±0.30 p10 alternatives",
+      "unit": "opponents_per_slot",
+      "baseline": 6.0,
+      "three_season_rule": 5.0,
+      "difference": -1.0,
+      "publication_decimals": 0,
+      "baseline_publication_rounded": 6.0,
+      "three_season_rule_publication_rounded": 5.0,
+      "publication_rounded_unchanged": false
+    },
+    {
+      "key": "cap_0_30_minimum_alternatives",
+      "label": "±0.30 minimum alternatives",
+      "unit": "opponents_per_slot",
+      "baseline": 1.0,
+      "three_season_rule": 1.0,
+      "difference": 0.0,
+      "publication_decimals": 0,
+      "baseline_publication_rounded": 1.0,
+      "three_season_rule_publication_rounded": 1.0,
+      "publication_rounded_unchanged": true
+    },
+    {
+      "key": "cap_0_40_median_alternatives",
+      "label": "±0.40 median alternatives",
+      "unit": "opponents_per_slot",
+      "baseline": 8.0,
+      "three_season_rule": 8.0,
+      "difference": 0.0,
+      "publication_decimals": 0,
+      "baseline_publication_rounded": 8.0,
+      "three_season_rule_publication_rounded": 8.0,
+      "publication_rounded_unchanged": true
+    },
+    {
+      "key": "cap_0_40_p10_alternatives",
+      "label": "±0.40 p10 alternatives",
+      "unit": "opponents_per_slot",
+      "baseline": 6.0,
+      "three_season_rule": 6.0,
+      "difference": 0.0,
+      "publication_decimals": 0,
+      "baseline_publication_rounded": 6.0,
+      "three_season_rule_publication_rounded": 6.0,
+      "publication_rounded_unchanged": true
+    },
+    {
+      "key": "cap_0_40_minimum_alternatives",
+      "label": "±0.40 minimum alternatives",
+      "unit": "opponents_per_slot",
+      "baseline": 5.0,
+      "three_season_rule": 2.0,
+      "difference": -3.0,
+      "publication_decimals": 0,
+      "baseline_publication_rounded": 5.0,
+      "three_season_rule_publication_rounded": 2.0,
+      "publication_rounded_unchanged": false
+    }
+  ],
+  "team_comparison": {
+    "galatasaray": {
+      "team": "Galatasaray",
+      "metrics": [
+        {
+          "key": "baseline_xpts",
+          "label": "Eligible-pool benchmark",
+          "unit": "xPts",
+          "baseline": 10.482383384619208,
+          "three_season_rule": 10.482383384619208,
+          "difference": 0.0,
+          "publication_decimals": 2,
+          "baseline_publication_rounded": 10.48,
+          "three_season_rule_publication_rounded": 10.48,
+          "publication_rounded_unchanged": true
+        },
+        {
+          "key": "official_draw_effect",
+          "label": "Official draw effect",
+          "unit": "xPts",
+          "baseline": -0.5893120910539658,
+          "three_season_rule": -0.589312091053964,
+          "difference": 1.7763568394002505e-15,
+          "publication_decimals": 2,
+          "baseline_publication_rounded": -0.59,
+          "three_season_rule_publication_rounded": -0.59,
+          "publication_rounded_unchanged": true
+        },
+        {
+          "key": "best_found_draw_effect",
+          "label": "Best-found draw effect",
+          "unit": "xPts",
+          "baseline": -0.0659449381988501,
+          "three_season_rule": -0.021423901346270924,
+          "difference": 0.044521036852579174,
+          "publication_decimals": 2,
+          "baseline_publication_rounded": -0.07,
+          "three_season_rule_publication_rounded": -0.02,
+          "publication_rounded_unchanged": false
+        },
+        {
+          "key": "neutral_top24_pp",
+          "label": "Sampled-schedule baseline Top-24 probability",
+          "unit": "percentage_points",
+          "baseline": 65.39066666666663,
+          "three_season_rule": 65.14633333333339,
+          "difference": -0.2443333333332447,
+          "publication_decimals": 1,
+          "baseline_publication_rounded": 65.4,
+          "three_season_rule_publication_rounded": 65.1,
+          "publication_rounded_unchanged": false
+        },
+        {
+          "key": "official_top24_pp",
+          "label": "Official Top-24 probability",
+          "unit": "percentage_points",
+          "baseline": 59.49875,
+          "three_season_rule": 59.49875,
+          "difference": 0.0,
+          "publication_decimals": 1,
+          "baseline_publication_rounded": 59.5,
+          "three_season_rule_publication_rounded": 59.5,
+          "publication_rounded_unchanged": true
+        },
+        {
+          "key": "best_found_top24_pp",
+          "label": "Best-found Top-24 probability",
+          "unit": "percentage_points",
+          "baseline": 65.36874999999999,
+          "three_season_rule": 66.0175,
+          "difference": 0.6487500000000068,
+          "publication_decimals": 1,
+          "baseline_publication_rounded": 65.4,
+          "three_season_rule_publication_rounded": 66.0,
+          "publication_rounded_unchanged": false
+        }
+      ]
+    },
+    "fenerbahce": {
+      "team": "Fenerbahçe",
+      "metrics": [
+        {
+          "key": "baseline_xpts",
+          "label": "Eligible-pool benchmark",
+          "unit": "xPts",
+          "baseline": 9.648914109631578,
+          "three_season_rule": 9.648914109631578,
+          "difference": 0.0,
+          "publication_decimals": 2,
+          "baseline_publication_rounded": 9.65,
+          "three_season_rule_publication_rounded": 9.65,
+          "publication_rounded_unchanged": true
+        },
+        {
+          "key": "official_draw_effect",
+          "label": "Official draw effect",
+          "unit": "xPts",
+          "baseline": 0.6718049989094812,
+          "three_season_rule": 0.6718049989094794,
+          "difference": -1.7763568394002505e-15,
+          "publication_decimals": 2,
+          "baseline_publication_rounded": 0.67,
+          "three_season_rule_publication_rounded": 0.67,
+          "publication_rounded_unchanged": true
+        },
+        {
+          "key": "best_found_draw_effect",
+          "label": "Best-found draw effect",
+          "unit": "xPts",
+          "baseline": -0.0252244501511995,
+          "three_season_rule": -0.049987982052090985,
+          "difference": -0.024763531900891485,
+          "publication_decimals": 2,
+          "baseline_publication_rounded": -0.03,
+          "three_season_rule_publication_rounded": -0.05,
+          "publication_rounded_unchanged": false
+        },
+        {
+          "key": "neutral_top24_pp",
+          "label": "Sampled-schedule baseline Top-24 probability",
+          "unit": "percentage_points",
+          "baseline": 56.34100000000002,
+          "three_season_rule": 56.172999999999995,
+          "difference": -0.16800000000002768,
+          "publication_decimals": 1,
+          "baseline_publication_rounded": 56.3,
+          "three_season_rule_publication_rounded": 56.2,
+          "publication_rounded_unchanged": false
+        },
+        {
+          "key": "official_top24_pp",
+          "label": "Official Top-24 probability",
+          "unit": "percentage_points",
+          "baseline": 64.32875,
+          "three_season_rule": 64.32875,
+          "difference": 0.0,
+          "publication_decimals": 1,
+          "baseline_publication_rounded": 64.3,
+          "three_season_rule_publication_rounded": 64.3,
+          "publication_rounded_unchanged": true
+        },
+        {
+          "key": "best_found_top24_pp",
+          "label": "Best-found Top-24 probability",
+          "unit": "percentage_points",
+          "baseline": 56.025000000000006,
+          "three_season_rule": 55.88125,
+          "difference": -0.14375000000000426,
+          "publication_decimals": 1,
+          "baseline_publication_rounded": 56.0,
+          "three_season_rule_publication_rounded": 55.9,
+          "publication_rounded_unchanged": false
+        }
+      ]
+    }
+  },
+  "reduction_percentages": [
+    {
+      "key": "worst_xpts",
+      "label": "Worst xPts distortion reduction",
+      "unit": "percent",
+      "baseline": 89.0182432396242,
+      "three_season_rule": 87.00678570347809,
+      "difference_percentage_points": -2.0114575361461107
+    },
+    {
+      "key": "mean_xpts",
+      "label": "Mean xPts distortion reduction",
+      "unit": "percent",
+      "baseline": 87.9111910283579,
+      "three_season_rule": 85.19699890843458,
+      "difference_percentage_points": -2.714192119923325
+    },
+    {
+      "key": "worst_outcome",
+      "label": "Worst outcome distortion reduction",
+      "unit": "percent",
+      "baseline": 79.58510346463837,
+      "three_season_rule": 79.08772705500905,
+      "difference_percentage_points": -0.49737640962931096
+    },
+    {
+      "key": "mean_outcome",
+      "label": "Mean outcome distortion reduction",
+      "unit": "percent",
+      "baseline": 81.29406145778212,
+      "three_season_rule": 79.999271221683,
+      "difference_percentage_points": -1.294790236099118
+    }
+  ],
+  "warning_triggers": [
+    {
+      "id": "worst_xpts_reduction_below_70_percent",
+      "triggered": false,
+      "threshold": 70.0,
+      "observed": 87.00678570347809,
+      "detail": "Worst-xPts improvement must remain at least 70%."
+    },
+    {
+      "id": "worst_probability_reduction_below_60_percent",
+      "triggered": false,
+      "threshold": 60.0,
+      "observed": 79.08772705500905,
+      "detail": "Worst-probability improvement must remain at least 60%."
+    },
+    {
+      "id": "cap_0_40_minimum_below_three",
+      "triggered": true,
+      "threshold": 3.0,
+      "observed": 2.0,
+      "detail": "The ±0.40 region must retain at least three observed alternatives per slot."
+    },
+    {
+      "id": "official_draw_extreme_outlier_in_opposite_direction",
+      "triggered": false,
+      "observed": {
+        "baseline_official": 1.1210200180360275,
+        "baseline_random_median": 1.3418858954240331,
+        "scenario_official": 1.1210200180360292,
+        "scenario_random_p95": 1.755555645810275
+      },
+      "detail": "Fires if the baseline official draw was no worse than its random median but the corrected official draw is worse than the corrected random p95."
+    },
+    {
+      "id": "galatasaray_fenerbahce_illustration_reversed",
+      "triggered": false,
+      "observed": {
+        "baseline_galatasaray_effect": -0.5893120910539658,
+        "baseline_fenerbahce_effect": 0.6718049989094812,
+        "scenario_galatasaray_effect": -0.589312091053964,
+        "scenario_fenerbahce_effect": 0.6718049989094794
+      },
+      "detail": "Fires if either club changes harder/easier sign or their relative ordering reverses."
+    },
+    {
+      "id": "corrected_feasible_space_qualitatively_different",
+      "triggered": false,
+      "observed": {
+        "baseline_official_minus_random_median": -0.22086587738800567,
+        "scenario_official_minus_random_median": -0.20943713029994182,
+        "scenario_best_minus_official_xpts": -0.9753634847856993,
+        "scenario_best_minus_official_probability": -0.08943833333333343
+      },
+      "detail": "Fires if the official-vs-random-median ordering flips or the best-found schedule ceases to improve the official result."
+    },
+    {
+      "id": "experimental_profile_changed",
+      "triggered": false,
+      "observed": {
+        "configuration_equal": true,
+        "baseline_teams": 36.0,
+        "scenario_teams": 36.0,
+        "baseline_matches": 144.0,
+        "scenario_matches": 144.0
+      },
+      "detail": "The configuration, team count, and match count must match so the new constraint is the only scientific change."
+    },
+    {
+      "id": "existing_v4_graphics_materially_misleading",
+      "triggered": true,
+      "detail": "Aggregate qualitative warning. Ordinary publication-rounding changes alone require regenerated labels but are not classified as material."
+    }
+  ],
+  "fired_warning_ids": [
+    "cap_0_40_minimum_below_three",
+    "existing_v4_graphics_materially_misleading"
+  ],
+  "publication_rounded_unchanged": false,
+  "publication_rounded_changes": [
+    {
+      "section": "headline",
+      "key": "random_valid_median_worst_xpts",
+      "label": "Random-valid median worst distortion",
+      "baseline": 1.34,
+      "three_season_rule": 1.33,
+      "unit": "xPts"
+    },
+    {
+      "section": "headline",
+      "key": "best_found_worst_xpts",
+      "label": "Best-found worst xPts distortion",
+      "baseline": 0.12,
+      "three_season_rule": 0.15,
+      "unit": "xPts"
+    },
+    {
+      "section": "headline",
+      "key": "best_found_mean_xpts",
+      "label": "Best-found mean xPts distortion",
+      "baseline": 0.06,
+      "three_season_rule": 0.07,
+      "unit": "xPts"
+    },
+    {
+      "section": "headline",
+      "key": "official_worst_outcome_pp",
+      "label": "Official worst outcome distortion",
+      "baseline": 11.2,
+      "three_season_rule": 11.3,
+      "unit": "percentage_points"
+    },
+    {
+      "section": "headline",
+      "key": "random_valid_median_worst_outcome_pp",
+      "label": "Random-valid median worst outcome distortion",
+      "baseline": 15.0,
+      "three_season_rule": 15.1,
+      "unit": "percentage_points"
+    },
+    {
+      "section": "headline",
+      "key": "best_found_worst_outcome_pp",
+      "label": "Best-found worst outcome distortion",
+      "baseline": 2.3,
+      "three_season_rule": 2.4,
+      "unit": "percentage_points"
+    },
+    {
+      "section": "headline",
+      "key": "cap_0_30_p10_alternatives",
+      "label": "±0.30 p10 alternatives",
+      "baseline": 6.0,
+      "three_season_rule": 5.0,
+      "unit": "opponents_per_slot"
+    },
+    {
+      "section": "headline",
+      "key": "cap_0_40_minimum_alternatives",
+      "label": "±0.40 minimum alternatives",
+      "baseline": 5.0,
+      "three_season_rule": 2.0,
+      "unit": "opponents_per_slot"
+    },
+    {
+      "section": "galatasaray",
+      "key": "best_found_draw_effect",
+      "label": "Galatasaray: Best-found draw effect",
+      "baseline": -0.07,
+      "three_season_rule": -0.02,
+      "unit": "xPts"
+    },
+    {
+      "section": "galatasaray",
+      "key": "neutral_top24_pp",
+      "label": "Galatasaray: Sampled-schedule baseline Top-24 probability",
+      "baseline": 65.4,
+      "three_season_rule": 65.1,
+      "unit": "percentage_points"
+    },
+    {
+      "section": "galatasaray",
+      "key": "best_found_top24_pp",
+      "label": "Galatasaray: Best-found Top-24 probability",
+      "baseline": 65.4,
+      "three_season_rule": 66.0,
+      "unit": "percentage_points"
+    },
+    {
+      "section": "fenerbahce",
+      "key": "best_found_draw_effect",
+      "label": "Fenerbahçe: Best-found draw effect",
+      "baseline": -0.03,
+      "three_season_rule": -0.05,
+      "unit": "xPts"
+    },
+    {
+      "section": "fenerbahce",
+      "key": "neutral_top24_pp",
+      "label": "Fenerbahçe: Sampled-schedule baseline Top-24 probability",
+      "baseline": 56.3,
+      "three_season_rule": 56.2,
+      "unit": "percentage_points"
+    },
+    {
+      "section": "fenerbahce",
+      "key": "best_found_top24_pp",
+      "label": "Fenerbahçe: Best-found Top-24 probability",
+      "baseline": 56.0,
+      "three_season_rule": 55.9,
+      "unit": "percentage_points"
+    }
+  ],
+  "decision": "MATERIAL CHANGE — MEDIUM V4 MUST BE RECONSIDERED"
+}

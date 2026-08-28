@@ -1,0 +1,134 @@
+{
+  "artifact_version": "3.0",
+  "configuration": {
+    "home_advantage_elo": 90.0,
+    "total_expected_goals": 2.8,
+    "elo_goal_share_scale": 475.0,
+    "maximum_goals": 12,
+    "heuristic_restarts": 4,
+    "iterations_per_restart": 65000,
+    "random_valid_schedules": 500,
+    "probability_baseline_schedules": 200,
+    "simulations_per_baseline_schedule": 1500,
+    "official_simulations": 80000,
+    "best_found_simulations": 80000,
+    "fair_pool_screen_schedules": 200,
+    "screen_simulations_per_schedule": 1000,
+    "candidate_simulations": 80000,
+    "seeds": {
+      "heuristic": [
+        102,
+        106,
+        110,
+        100
+      ],
+      "random_chain_base": 1000,
+      "fair_chain_rule": "int(xpts_cap * 10000)",
+      "probability_baseline_base": 10000,
+      "official_probability": 20260827,
+      "best_probability": 20260828,
+      "probability_screen_base": 30000,
+      "probability_candidate": 987654
+    }
+  },
+  "scope": {
+    "teams": 36,
+    "matches": 144,
+    "three_season_directed_repeat_rule_enabled": true,
+    "forbidden_directed_fixture_count": 2,
+    "modeled_constraints": [
+      "eight opponents per club",
+      "one home and one away opponent from every pot",
+      "no same-association fixture",
+      "maximum two opponents from any one foreign association",
+      "no repeated or reverse fixture",
+      "no directed fixture repeated with the same home team for a third consecutive league phase"
+    ],
+    "not_modeled": [
+      "calendar and stadium/city clash constraints",
+      "disciplinary-points tie-breaker"
+    ]
+  },
+  "official": {
+    "max_abs_xpts_effect": 1.1210200180360292,
+    "mean_abs_xpts_effect": 0.48983989820099055,
+    "max_probability_tv": 0.11308750000000009,
+    "mean_probability_tv": 0.05082071759259256
+  },
+  "random_valid": {
+    "sample_count": 500,
+    "median_max_abs_xpts_effect": 1.330457148335971,
+    "p05_max_abs_xpts_effect": 1.0133357301409973,
+    "p95_max_abs_xpts_effect": 1.755555645810275,
+    "fraction_better_than_official_on_max_xpts": 0.15,
+    "median_max_probability_tv": 0.15106333333333336,
+    "sampling_note": "constraint-preserving switch chains; not proven uniform"
+  },
+  "best_found": {
+    "max_abs_xpts_effect": 0.1456565332503299,
+    "mean_abs_xpts_effect": 0.07251100547761556,
+    "max_probability_tv": 0.02364916666666666,
+    "mean_probability_tv": 0.010164513888888867,
+    "global_optimality_certified": false
+  },
+  "fairness_ceremony": {
+    "cap_0_30": {
+      "n_samples": 300,
+      "median_distinct_opponents": 8.0,
+      "p10_distinct_opponents": 5.0,
+      "minimum_distinct_opponents": 1,
+      "mean_distinct_opponents": 7.548611111111111,
+      "median_changed_matches": 120.0,
+      "median_realised_max_xpts": 0.29428810302673236
+    },
+    "cap_0_40": {
+      "n_samples": 200,
+      "median_distinct_opponents": 8.0,
+      "p10_distinct_opponents": 6.0,
+      "minimum_distinct_opponents": 2,
+      "mean_distinct_opponents": 7.944444444444445,
+      "median_changed_matches": 124.0,
+      "median_realised_max_xpts": 0.39145893513845387
+    }
+  },
+  "probability_screened_candidate": {
+    "max_abs_xpts_effect": 0.2980845571252857,
+    "mean_abs_xpts_effect": 0.16215583429833616,
+    "max_probability_tv": 0.03842416666666644,
+    "mean_probability_tv": 0.016447037037037027,
+    "coarse_candidates": 200,
+    "coarse_candidates_at_or_below_4pp": 11
+  },
+  "galatasaray_fenerbahce": {
+    "galatasaray": {
+      "baseline_xpts": 10.482383384619208,
+      "official_xpts": 9.893071293565244,
+      "official_draw_effect": -0.589312091053964,
+      "best_found_xpts": 10.460959483272937,
+      "best_found_draw_effect": -0.021423901346270924,
+      "neutral_top8": 0.09239666666666661,
+      "neutral_top24": 0.6514633333333338,
+      "official_top8": 0.07105,
+      "official_top24": 0.5949875,
+      "best_found_top8": 0.0930125,
+      "best_found_top24": 0.660175,
+      "official_probability_tv": 0.05647583333333358,
+      "best_found_probability_tv": 0.00871166666666643
+    },
+    "fenerbahce": {
+      "baseline_xpts": 9.648914109631578,
+      "official_xpts": 10.320719108541057,
+      "official_draw_effect": 0.6718049989094794,
+      "best_found_xpts": 9.598926127579487,
+      "best_found_draw_effect": -0.049987982052090985,
+      "neutral_top8": 0.06133666666666666,
+      "neutral_top24": 0.56173,
+      "official_top8": 0.094075,
+      "official_top24": 0.6432875,
+      "best_found_top8": 0.0597125,
+      "best_found_top24": 0.5588125,
+      "official_probability_tv": 0.08155750000000007,
+      "best_found_probability_tv": 0.002917499999999882
+    }
+  }
+}

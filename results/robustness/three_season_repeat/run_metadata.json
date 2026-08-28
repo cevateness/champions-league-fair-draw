@@ -1,0 +1,66 @@
+{
+  "artifact_version": "3.0",
+  "runtime_seconds": 147.15016841888428,
+  "search_seconds": 14.202157020568848,
+  "best_search_seed": 100,
+  "candidate_schedule_id": 162,
+  "configuration": {
+    "heuristic_iterations_per_restart": 65000,
+    "heuristic_seeds": [
+      102,
+      106,
+      110,
+      100
+    ],
+    "heuristic_trace_every": 1000,
+    "random_chains": 4,
+    "random_schedules_per_chain": 125,
+    "random_burn_in": 2500,
+    "random_thinning": 100,
+    "frontier_caps": [
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "frontier_samples": [
+      100,
+      100,
+      150,
+      300,
+      200,
+      200
+    ],
+    "frontier_burn_in": [
+      300,
+      600,
+      800,
+      1000,
+      1200,
+      1200
+    ],
+    "frontier_thinning": [
+      30,
+      40,
+      50,
+      60,
+      70,
+      70
+    ],
+    "probability_baseline_schedules": 200,
+    "probability_baseline_simulations_per_schedule": 1500,
+    "official_probability_simulations": 80000,
+    "best_probability_simulations": 80000,
+    "probability_screen_schedules": 200,
+    "probability_screen_simulations": 1000,
+    "probability_candidate_simulations": 80000,
+    "random_chain_seed_base": 1000,
+    "probability_baseline_seed_base": 10000,
+    "official_probability_seed": 20260827,
+    "best_probability_seed": 20260828,
+    "probability_screen_seed_base": 30000,
+    "probability_candidate_seed": 987654
+  }
+}

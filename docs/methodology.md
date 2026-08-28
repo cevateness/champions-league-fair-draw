@@ -89,6 +89,17 @@ python scripts/run_analysis.py --profile full --three-season-rule --output-dir r
 
 The scenario output includes `forbidden_directed_fixtures_2026_27.csv` plus the normal schedule, sampling, probability, frontier, metadata, and headline artifacts. The baseline files directly under `results/` remain unchanged.
 
+Validate the stored corrected evidence and regenerate its baseline comparison with:
+
+```bash
+python scripts/validate_results.py --results-dir results/robustness/three_season_repeat --three-season-rule
+python scripts/compare_three_season_robustness.py
+```
+
+An independent fixed-seed full rerun reproduced all 23 deterministic analytical artifacts byte-for-byte. `run_metadata.json` also matched after excluding `runtime_seconds` and `search_seconds`, which are wall-clock measurements. The fixed pseudorandom seeds make the stored Monte Carlo arrays reproducible; this does not remove Monte Carlo sampling uncertainty from their interpretation.
+
+The corrected scenario retained large aggregate fairness reductions but crossed the predeclared freedom warning: the minimum observed alternatives per slot at the ±0.40-xPts cap fell from five to two. Its formal decision is **MATERIAL CHANGE — MEDIUM V4 MUST BE RECONSIDERED**. See the scenario comparison artifact for every metric and warning.
+
 The default seed offset is zero. Pass `--seed-offset N` to shift every configured search, chain, and simulation seed by `N` for an independent rerun while keeping the experiment size unchanged.
 
 `scripts/validate_results.py` is the fast validation path. It checks every committed sampled schedule for feasibility and recomputed objective values, reconstructs fairness-frontier statistics, checks probability arrays and total-variation metrics, verifies team-level tables, and enforces the headline result schema. It does not rerun the Monte Carlo study.

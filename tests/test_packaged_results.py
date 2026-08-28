@@ -30,3 +30,30 @@ def test_frozen_evidence_is_internally_consistent() -> None:
     assert report["status"] == "valid"
     assert report["random_valid_schedules"] == 500
     assert report["fair_schedules"] == 1050
+
+
+def test_three_season_robustness_evidence_is_internally_consistent() -> None:
+    scenario_directory = (
+        ROOT / "results" / "robustness" / "three_season_repeat"
+    )
+    report = validate_frozen_results(
+        ROOT,
+        results_directory=scenario_directory,
+        include_three_season_rule=True,
+    )
+    comparison = json.loads(
+        (scenario_directory / "comparison_to_baseline.json").read_text(
+            encoding="utf-8"
+        )
+    )
+
+    assert report["status"] == "valid"
+    assert report["forbidden_directed_fixture_count"] == 2
+    assert report["random_valid_schedules"] == 500
+    assert report["fair_schedules"] == 1050
+    assert comparison["decision"] == (
+        "MATERIAL CHANGE — MEDIUM V4 MUST BE RECONSIDERED"
+    )
+    assert "cap_0_40_minimum_below_three" in comparison[
+        "fired_warning_ids"
+    ]

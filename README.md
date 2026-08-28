@@ -41,6 +41,14 @@ These are frozen results from the stored experiment. The reported schedule is th
 
 The table and all files already stored in `results/` are the unchanged baseline experiment. The directed-repeat scenario is opt-in so adding the historical inputs does not silently alter or overwrite that frozen evidence.
 
+## Three-season-rule robustness result
+
+The full opt-in scenario derives two forbidden 2026/27 directed fixtures from UEFA's prior league phases: `Inter -> Arsenal` and `Liverpool -> Real Madrid`. The official 2026/27 schedule passes the corrected validator.
+
+The main fairness reductions remain large: the best-found schedule reduces the official worst xPts distortion by 87.0% and the worst outcome-state distortion by 79.1%. However, the predeclared freedom warning fires: at the ±0.40-xPts cap, the minimum observed alternatives per club/venue/pot slot falls from five to two, below the review threshold of three. The scenario decision is therefore **MATERIAL CHANGE — MEDIUM V4 MUST BE RECONSIDERED**.
+
+The complete before/after table, club examples, reduction calculations, and trigger evaluation are in [`results/robustness/three_season_repeat/comparison_to_baseline.md`](results/robustness/three_season_repeat/comparison_to_baseline.md). This is a scenario-specific result; the baseline table above remains frozen.
+
 ## Reproduction
 
 Python 3.11 or later is required.
@@ -80,6 +88,13 @@ python scripts/run_analysis.py --profile full --three-season-rule --output-dir r
 ```
 
 With `--three-season-rule`, the runner derives prohibited directed fixtures from `data/history/` and writes `forbidden_directed_fixtures_2026_27.csv` alongside the normal analysis artifacts in the selected output directory. Omitting the flag reproduces the baseline constraint set.
+
+Validate and compare the full scenario with:
+
+```bash
+python scripts/validate_results.py --results-dir results/robustness/three_season_repeat --three-season-rule
+python scripts/compare_three_season_robustness.py
+```
 
 Default seeds and simulation counts are recorded in [`docs/methodology.md`](docs/methodology.md) and in the analysis configuration. Promote regenerated files into `results/` only after reviewing them; the default commands do not overwrite frozen evidence.
 
