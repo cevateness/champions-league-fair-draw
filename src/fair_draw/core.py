@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import collections
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Iterable, Mapping, Sequence
+from typing import Iterable, Literal
 
 import numpy as np
 import pandas as pd
@@ -25,6 +25,7 @@ class ModelConfig:
 class DrawInstance:
     teams: pd.DataFrame
     official_schedule: Schedule
+    forbidden_directed_fixtures: frozenset[Edge] = field(default_factory=frozenset)
 
     def __post_init__(self) -> None:
         required_team_columns = {"team", "pot", "country", "elo"}
@@ -48,6 +49,40 @@ class DrawInstance:
             self.teams.set_index("team")["elo"].astype(float).to_dict()
         )
         self.elo_array = self.teams["elo"].to_numpy(dtype=float)
+
+        self.forbidden_directed_fixtures = frozenset(
+            self.forbidden_directed_fixtures
+        )
+        malformed_forbidden = [
+            edge
+            for edge in self.forbidden_directed_fixtures
+            if not isinstance(edge, tuple) or len(edge) != 2
+        ]
+        if malformed_forbidden:
+            raise ValueError(
+                "Forbidden directed fixtures must be (home_team, away_team) pairs."
+            )
+        unknown_forbidden = {
+            club
+            for edge in self.forbidden_directed_fixtures
+            for club in edge
+            if club not in self.team_index
+        }
+        if unknown_forbidden:
+            raise ValueError(
+                "Forbidden directed fixtures contain unknown teams: "
+                f"{sorted(unknown_forbidden)}"
+            )
+        forbidden_self_matches = [
+            edge
+            for edge in self.forbidden_directed_fixtures
+            if edge[0] == edge[1]
+        ]
+        if forbidden_self_matches:
+            raise ValueError(
+                "Forbidden directed fixtures contain self-matches: "
+                f"{sorted(forbidden_self_matches)}"
+            )
 
         unknown = {
             club
@@ -130,30 +165,81 @@ class MatchModel:
                 self.xpts_away[edge] = 3.0 * probability_away_win + probability_draw
                 self.goal_lambdas[edge] = (float(lambda_home), float(lambda_away))
 
-    def eligible_opponents(self, team: str, opponent_pot: int) -> list[str]:
-        return [
+    def eligible_opponents(
+        self,
+        team: str,
+        opponent_pot: int,
+        *,
+        venue: Literal["home", "away"] | None = None,
+    ) -> list[str]:
+        """Return legal pool opponents for one team, pot, and venue.
+
+        ``venue=None`` preserves the venue-neutral sporting pool used before the
+        repeat-rule scenario. The eligible-pool benchmark always requests the
+        home and away pools separately so a ban is applied only in its direction.
+        """
+
+        if venue not in (None, "home", "away"):
+            raise ValueError("venue must be 'home', 'away', or None")
+        eligible = [
             opponent
             for opponent in self.instance.team_list
             if self.instance.pot[opponent] == opponent_pot
             and opponent != team
             and self.instance.country[opponent] != self.instance.country[team]
         ]
+        if venue == "home":
+            eligible = [
+                opponent
+                for opponent in eligible
+                if (team, opponent)
+                not in self.instance.forbidden_directed_fixtures
+            ]
+        elif venue == "away":
+            eligible = [
+                opponent
+                for opponent in eligible
+                if (opponent, team)
+                not in self.instance.forbidden_directed_fixtures
+            ]
+        return eligible
 
     def _build_eligible_pool_baseline(self) -> dict[str, float]:
         baseline: dict[str, float] = {}
         for team in self.instance.team_list:
             value = 0.0
             for opponent_pot in range(1, 5):
-                eligible = self.eligible_opponents(team, opponent_pot)
-                if not eligible:
+                eligible_home = self.eligible_opponents(
+                    team, opponent_pot, venue="home"
+                )
+                eligible_away = self.eligible_opponents(
+                    team, opponent_pot, venue="away"
+                )
+                if not eligible_home:
                     raise ValueError(
-                        f"No eligible opponents for {team} in pot {opponent_pot}."
+                        f"No eligible home opponents for {team} in pot "
+                        f"{opponent_pot}."
+                    )
+                if not eligible_away:
+                    raise ValueError(
+                        f"No eligible away opponents for {team} in pot "
+                        f"{opponent_pot}."
                     )
                 value += float(
-                    np.mean([self.xpts_home[(team, opponent)] for opponent in eligible])
+                    np.mean(
+                        [
+                            self.xpts_home[(team, opponent)]
+                            for opponent in eligible_home
+                        ]
+                    )
                 )
                 value += float(
-                    np.mean([self.xpts_away[(opponent, team)] for opponent in eligible])
+                    np.mean(
+                        [
+                            self.xpts_away[(opponent, team)]
+                            for opponent in eligible_away
+                        ]
+                    )
                 )
             baseline[team] = value
         return baseline
@@ -180,13 +266,7 @@ class ValidationResult:
 
 
 def validate_schedule(instance: DrawInstance, schedule: Schedule) -> ValidationResult:
-    """Validate the core UEFA draw constraints represented in this repository.
-
-    The 2026/27 administrative rule preventing the same directed fixture in three
-    consecutive seasons is not modeled because the repository does not include the
-    prior two seasons' complete directed-fixture history. The article and methods
-    notes disclose this scope explicitly.
-    """
+    """Validate the UEFA draw constraints represented by ``instance``."""
 
     issues: list[str] = []
     expected_matches = instance.number_of_teams * 8 // 2
@@ -206,6 +286,11 @@ def validate_schedule(instance: DrawInstance, schedule: Schedule) -> ValidationR
             issues.append(f"Same-association match: {home}–{away}.")
         if (away, home) in schedule:
             issues.append(f"Reverse duplicate: {home}–{away}.")
+        if (home, away) in instance.forbidden_directed_fixtures:
+            issues.append(
+                "Three-season directed-repeat violation: "
+                f"{home} home against {away}."
+            )
 
     for team in instance.team_list:
         home_opponents = [
@@ -262,8 +347,138 @@ def frame_to_schedule(frame: pd.DataFrame) -> Schedule:
     return frozenset(zip(frame["home_team"], frame["away_team"]))
 
 
-def load_instance(data_directory: str | Path) -> DrawInstance:
+def load_historical_directed_fixtures(
+    path: str | Path,
+    *,
+    expected_season: str,
+) -> Schedule:
+    """Load and validate one season's canonical league-phase fixture matrix."""
+
+    history_path = Path(path)
+    frame = pd.read_csv(history_path)
+    required = {"season", "home_team", "away_team"}
+    missing = required.difference(frame.columns)
+    if missing:
+        raise ValueError(
+            f"{history_path.name} is missing history columns: {sorted(missing)}"
+        )
+    if frame[list(required)].isna().any().any():
+        raise ValueError(f"{history_path.name} contains blank fixture fields.")
+    seasons = set(frame["season"].astype(str))
+    if seasons != {expected_season}:
+        raise ValueError(
+            f"{history_path.name} must contain only season {expected_season}; "
+            f"found {sorted(seasons)}."
+        )
+    fixtures = list(
+        zip(
+            frame["home_team"].astype(str),
+            frame["away_team"].astype(str),
+        )
+    )
+    if any(home == away for home, away in fixtures):
+        raise ValueError(f"{history_path.name} contains a self-match.")
+    if len(fixtures) != len(set(fixtures)):
+        raise ValueError(f"{history_path.name} contains duplicate directed fixtures.")
+    return frozenset(fixtures)
+
+
+def derive_forbidden_directed_fixtures(
+    directed_2024_25: Iterable[Edge],
+    directed_2025_26: Iterable[Edge],
+    participating_teams: Iterable[str],
+) -> frozenset[Edge]:
+    """Intersect two directed histories and restrict them to 2026/27 clubs."""
+
+    participants = set(participating_teams)
+    intersection = set(directed_2024_25).intersection(directed_2025_26)
+    return frozenset(
+        (home, away)
+        for home, away in intersection
+        if home in participants and away in participants
+    )
+
+
+def load_three_season_forbidden_fixtures(
+    history_directory: str | Path,
+    participating_teams: Iterable[str],
+) -> frozenset[Edge]:
+    """Derive 2026/27 directed bans from the two prior league phases."""
+
+    directory = Path(history_directory)
+    directed_2024_25 = load_historical_directed_fixtures(
+        directory / "ucl_league_phase_2024_25.csv",
+        expected_season="2024/25",
+    )
+    directed_2025_26 = load_historical_directed_fixtures(
+        directory / "ucl_league_phase_2025_26.csv",
+        expected_season="2025/26",
+    )
+    return derive_forbidden_directed_fixtures(
+        directed_2024_25,
+        directed_2025_26,
+        participating_teams,
+    )
+
+
+def forbidden_directed_fixtures_to_frame(
+    fixtures: Iterable[Edge],
+) -> pd.DataFrame:
+    """Return the auditable derived-evidence table for the scenario output."""
+
+    rows = [
+        {
+            "home_team": home,
+            "away_team": away,
+            "seen_2024_25": True,
+            "seen_2025_26": True,
+            "reason": (
+                "same directed league-phase fixture occurred in both 2024/25 "
+                "and 2025/26"
+            ),
+        }
+        for home, away in sorted(fixtures)
+    ]
+    return pd.DataFrame(
+        rows,
+        columns=[
+            "home_team",
+            "away_team",
+            "seen_2024_25",
+            "seen_2025_26",
+            "reason",
+        ],
+    )
+
+
+def load_instance(
+    data_directory: str | Path,
+    *,
+    include_three_season_rule: bool = False,
+    history_directory: str | Path | None = None,
+) -> DrawInstance:
+    """Load the 2026/27 instance.
+
+    The repeat-rule scenario is deliberately opt-in so adding history inputs does
+    not silently reinterpret the repository's frozen baseline evidence.
+    """
+
     directory = Path(data_directory)
     teams = pd.read_csv(directory / "teams_2026_27.csv")
     schedule_frame = pd.read_csv(directory / "official_schedule_2026_27.csv")
-    return DrawInstance(teams=teams, official_schedule=frame_to_schedule(schedule_frame))
+    forbidden: frozenset[Edge] = frozenset()
+    if include_three_season_rule:
+        history = (
+            Path(history_directory)
+            if history_directory is not None
+            else directory / "history"
+        )
+        forbidden = load_three_season_forbidden_fixtures(
+            history,
+            teams["team"].astype(str),
+        )
+    return DrawInstance(
+        teams=teams,
+        official_schedule=frame_to_schedule(schedule_frame),
+        forbidden_directed_fixtures=forbidden,
+    )

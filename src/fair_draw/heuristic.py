@@ -73,6 +73,19 @@ def _affected_teams_respect_core_constraints(
     return True
 
 
+def _require_no_forbidden_fixtures(
+    instance: DrawInstance,
+    schedule: Schedule,
+    *,
+    label: str,
+) -> None:
+    forbidden = schedule.intersection(instance.forbidden_directed_fixtures)
+    if forbidden:
+        raise ValueError(
+            f"{label} contains forbidden directed fixtures: {sorted(forbidden)}"
+        )
+
+
 def propose_two_switch(
     instance: DrawInstance,
     schedule: Schedule,
@@ -92,6 +105,12 @@ def propose_two_switch(
     home_2, away_2 = edge_2
     new_1 = (home_1, away_2)
     new_2 = (home_2, away_1)
+
+    if (
+        new_1 in instance.forbidden_directed_fixtures
+        or new_2 in instance.forbidden_directed_fixtures
+    ):
+        return None
 
     if home_1 == away_2 or home_2 == away_1:
         return None
@@ -163,6 +182,9 @@ def anneal(
     mean_weight: float = 0.015,
     trace_every: int = 1_000,
 ) -> SearchResult:
+    _require_no_forbidden_fixtures(
+        instance, start_schedule, label="Annealing start schedule"
+    )
     rng = random.Random(seed)
     schedule = start_schedule
     points = model.schedule_points(schedule)
@@ -316,6 +338,9 @@ def random_schedule_chain(
     thinning_accepted_moves: int,
     seed: int,
 ) -> list[tuple[Schedule, float, float]]:
+    _require_no_forbidden_fixtures(
+        instance, start_schedule, label="Random-chain start schedule"
+    )
     rng = random.Random(seed)
     schedule = start_schedule
     groups = edge_groups(instance, schedule)
@@ -361,6 +386,9 @@ def fairness_bounded_chain(
     thinning_accepted_moves: int,
     seed: int,
 ) -> list[tuple[Schedule, float, float]]:
+    _require_no_forbidden_fixtures(
+        instance, start_schedule, label="Fairness-chain start schedule"
+    )
     rng = random.Random(seed)
     schedule = start_schedule
     points = model.schedule_points(schedule)

@@ -85,12 +85,29 @@ def _validate_sample_file(
     return samples
 
 
-def validate_frozen_results(repository_root: str | Path) -> dict[str, Any]:
-    """Validate the committed evidence without rerunning the expensive experiment."""
+def validate_frozen_results(
+    repository_root: str | Path,
+    *,
+    results_directory: str | Path | None = None,
+    include_three_season_rule: bool = False,
+) -> dict[str, Any]:
+    """Validate one evidence directory without rerunning the experiment.
+
+    Defaults preserve validation of the original frozen ``results/`` evidence.
+    The opt-in arguments validate a scenario directory against the corrected
+    three-season feasibility model.
+    """
 
     root = Path(repository_root).resolve()
-    results_directory = root / "results"
-    instance = load_instance(root / "data")
+    results_directory = (
+        Path(results_directory).resolve()
+        if results_directory is not None
+        else root / "results"
+    )
+    instance = load_instance(
+        root / "data",
+        include_three_season_rule=include_three_season_rule,
+    )
     model = MatchModel(instance)
     headline = json.loads(
         (results_directory / "headline_results.json").read_text(encoding="utf-8")
@@ -126,6 +143,40 @@ def validate_frozen_results(repository_root: str | Path) -> dict[str, Any]:
         "not proven uniform" in headline["random_valid"].get("sampling_note", ""),
         "headline_results.json: random-sampler limitation is missing",
     )
+    scenario_enabled = headline["scope"].get(
+        "three_season_directed_repeat_rule_enabled",
+        False,
+    )
+    _require(
+        bool(scenario_enabled) is include_three_season_rule,
+        "headline_results.json: repeat-rule scope does not match validator mode",
+    )
+    _require(
+        int(headline["scope"].get("forbidden_directed_fixture_count", 0))
+        == len(instance.forbidden_directed_fixtures),
+        "headline_results.json: forbidden-fixture count differs from inputs",
+    )
+    if include_three_season_rule:
+        forbidden_frame = pd.read_csv(
+            results_directory / "forbidden_directed_fixtures_2026_27.csv"
+        )
+        _require(
+            {"home_team", "away_team", "seen_2024_25", "seen_2025_26", "reason"}
+            .issubset(forbidden_frame.columns),
+            "forbidden_directed_fixtures_2026_27.csv: incomplete schema",
+        )
+        stored_forbidden = frozenset(
+            zip(forbidden_frame["home_team"], forbidden_frame["away_team"])
+        )
+        _require(
+            stored_forbidden == instance.forbidden_directed_fixtures,
+            "forbidden_directed_fixtures_2026_27.csv: differs from history intersection",
+        )
+        _require(
+            bool(forbidden_frame["seen_2024_25"].all())
+            and bool(forbidden_frame["seen_2025_26"].all()),
+            "forbidden_directed_fixtures_2026_27.csv: incomplete occurrence flags",
+        )
 
     _validate_schedule(instance, instance.official_schedule, "official schedule")
     best_frame = pd.read_csv(results_directory / "best_schedule_found.csv")
@@ -383,6 +434,11 @@ def validate_frozen_results(repository_root: str | Path) -> dict[str, Any]:
 
     return {
         "status": "valid",
+        "results_directory": str(results_directory),
+        "three_season_directed_repeat_rule_enabled": include_three_season_rule,
+        "forbidden_directed_fixture_count": len(
+            instance.forbidden_directed_fixtures
+        ),
         "teams": instance.number_of_teams,
         "matches_per_schedule": len(instance.official_schedule),
         "random_valid_schedules": len(random_samples),

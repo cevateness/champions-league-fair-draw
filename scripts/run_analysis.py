@@ -47,6 +47,15 @@ def parse_args() -> argparse.Namespace:
         default=0,
         help="Add this value to every configured seed (default: 0, the frozen study).",
     )
+    parser.add_argument(
+        "--three-season-rule",
+        action="store_true",
+        help=(
+            "Enable the 2026/27 directed-repeat rule derived from "
+            "data/history. It is opt-in so the frozen baseline remains "
+            "reproducible."
+        ),
+    )
     return parser.parse_args()
 
 
@@ -81,6 +90,7 @@ def main() -> None:
         args.root,
         config=config,
         output_directory=output_dir,
+        include_three_season_rule=args.three_season_rule,
     )
     print(json.dumps(results, indent=2, ensure_ascii=False))
 

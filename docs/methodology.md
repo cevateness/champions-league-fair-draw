@@ -4,7 +4,7 @@
 
 The analysis reconstructs the 36-team, 144-fixture 2026/27 UEFA Champions League league-phase draw. A valid modeled schedule gives each club eight distinct opponents, four home and four away fixtures, and one home and one away opponent from every pot. It prohibits same-association fixtures, repeated or reverse fixtures, and more than two opponents from one foreign association.
 
-The three-season directed-fixture repeat condition, calendar and stadium/city constraints, and disciplinary-points tie-breaker are not modeled because the required historical and administrative inputs are not present.
+The frozen baseline does not include the three-season directed-fixture repeat condition. A separate opt-in robustness scenario adds that condition from the provenance-backed historical inputs in `data/history/`. Calendar and stadium/city constraints and the disciplinary-points tie-breaker remain outside both configurations.
 
 ## Strength and match model
 
@@ -24,6 +24,16 @@ L_i(X) = E_i(X) - B_i
 
 The primary objective is `max_i |L_i(X)|`. Mean absolute effect supplies a small secondary pressure during search. This is an eligible-pool benchmark, not the exact probability measure induced by UEFA's proprietary sequential software.
 
+In the directed-repeat scenario the benchmark uses the corrected venue-specific eligible pools. If `team -> opponent` is forbidden, that opponent is excluded only from the team's home pool. If `opponent -> team` is forbidden, the opponent is excluded only from the team's away pool. The reverse venue is not removed unless it independently meets the same historical condition.
+
+## Opt-in three-season directed-repeat scenario
+
+[Article 16.03 of the 2026/27 UEFA Champions League Regulations](https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/Article-16-Draw-system-league-phase-Online) permits UEFA to determine alternative draw conditions. UEFA's [2026/27 league-phase draw procedure](https://www.uefa.com/uefachampionsleague/news/02a8-215821715a96-9a3b43fad585-1000--uefa-champions-league-league-phase-draw/) states the applicable condition: an individual fixture cannot recur with the same home team for three consecutive seasons. Both sources were retrieved on 2026-08-28.
+
+The implementation forms directed sets from the complete 2024/25 and 2025/26 league phases, intersects those sets, and restricts both endpoints to 2026/27 participants. Thus `A -> B` is forbidden in 2026/27 only when that same home/away direction occurred in both historical seasons. `B -> A` remains eligible unless it independently belongs to the intersection. Historical fixture provenance, extraction checks, and explicit club aliases are recorded in [`data/history/SOURCES.md`](../data/history/SOURCES.md).
+
+When enabled, the derived restriction is enforced by the schedule validator, every two-switch proposal, the search, the random-valid sampler, and the fairness-bounded sampler. Probability baselines therefore use schedules from the same corrected feasible space as the candidate schedule.
+
 ## Directed two-switch
 
 The neighborhood selects two directed fixtures from one home-pot/away-pot block:
@@ -38,7 +48,7 @@ Because the home endpoints do not move and both away endpoints come from the sam
 - each club's home and away opponent-pot composition;
 - the number of fixtures in each directed pot block.
 
-The implementation explicitly rejects self-matches, same-association fixtures, repeated or reverse fixtures, repeated opponents, and association-cap violations. Expected-points totals are updated only for the four removed or added fixture contributions, and pot-block membership is cached across accepted moves.
+The implementation explicitly rejects self-matches, same-association fixtures, repeated or reverse fixtures, repeated opponents, and association-cap violations. The opt-in scenario also rejects a proposal immediately if either newly created directed fixture is forbidden. Expected-points totals are updated only for the four removed or added fixture contributions, and pot-block membership is cached across accepted moves.
 
 ## Search and schedule sampling
 
@@ -68,7 +78,16 @@ Qualification probabilities are comparative model estimates, not betting forecas
 
 ## Frozen evidence, regeneration, and validation
 
-`data/` and `results/` contain the inputs and frozen evidence used for the published analysis. `scripts/run_analysis.py` regenerates the study into `scratch/` by default and therefore cannot silently overwrite those files. The `quick` profile is a deterministic smoke study; `full` uses the frozen-study scale.
+`data/` and `results/` contain the inputs and frozen evidence used for the baseline analysis. `scripts/run_analysis.py` regenerates the study into `scratch/` by default and therefore cannot silently overwrite those files. The `quick` profile is a deterministic smoke study; `full` uses the frozen-study scale. Historical inputs do not alter the default run.
+
+Use the opt-in scenario with an explicit output directory:
+
+```bash
+python scripts/run_analysis.py --profile quick --three-season-rule --output-dir scratch/three_season_repeat_quick
+python scripts/run_analysis.py --profile full --three-season-rule --output-dir results/robustness/three_season_repeat
+```
+
+The scenario output includes `forbidden_directed_fixtures_2026_27.csv` plus the normal schedule, sampling, probability, frontier, metadata, and headline artifacts. The baseline files directly under `results/` remain unchanged.
 
 The default seed offset is zero. Pass `--seed-offset N` to shift every configured search, chain, and simulation seed by `N` for an independent rerun while keeping the experiment size unchanged.
 

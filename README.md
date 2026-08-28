@@ -20,6 +20,8 @@ The analysis combines:
 - complete league-phase Monte Carlo simulation for Top 8, play-off, and elimination probabilities;
 - fairness-bounded schedule chains used to measure observed schedule diversity.
 
+An opt-in robustness scenario adds UEFA's 2026/27 restriction against repeating the same directed fixture, with the same home club, for a third consecutive league phase. It derives the restriction from the official 2024/25 and 2025/26 fixture matrices rather than from a hardcoded list.
+
 The primary objective is minimax schedule distortion: the largest absolute difference between a club's expected points under a complete schedule and its eligible-opponent benchmark.
 
 ## Headline proof-of-concept results
@@ -36,6 +38,8 @@ The official draw was better than 87.2% of the 500 sampled valid schedules on th
 Fairness-bounded sampling also retained substantial observed diversity. At a ±0.30-xPts cap, the median club/home-away/pot slot contained eight opponents and the 10th percentile contained six, although one slot was fixed in the sample. At ±0.40, the median and 10th percentile remained eight and six, and the minimum observed count rose to five.
 
 These are frozen results from the stored experiment. The reported schedule is the **best valid schedule found**, not a proven global optimum.
+
+The table and all files already stored in `results/` are the unchanged baseline experiment. The directed-repeat scenario is opt-in so adding the historical inputs does not silently alter or overwrite that frozen evidence.
 
 ## Reproduction
 
@@ -68,12 +72,21 @@ The full profile reruns four 65,000-iteration searches, schedule sampling, and t
 python scripts/run_analysis.py --profile full --output-dir scratch/full_results
 ```
 
+The three-season directed-repeat robustness scenario is enabled explicitly. A quick smoke run remains in `scratch/`; the full scenario has its own output directory and does not overwrite baseline `results/` files:
+
+```bash
+python scripts/run_analysis.py --profile quick --three-season-rule --output-dir scratch/three_season_repeat_quick
+python scripts/run_analysis.py --profile full --three-season-rule --output-dir results/robustness/three_season_repeat
+```
+
+With `--three-season-rule`, the runner derives prohibited directed fixtures from `data/history/` and writes `forbidden_directed_fixtures_2026_27.csv` alongside the normal analysis artifacts in the selected output directory. Omitting the flag reproduces the baseline constraint set.
+
 Default seeds and simulation counts are recorded in [`docs/methodology.md`](docs/methodology.md) and in the analysis configuration. Promote regenerated files into `results/` only after reviewing them; the default commands do not overwrite frozen evidence.
 
 ## Repository layout
 
 ```text
-data/               frozen teams, official schedule, and source record
+data/               frozen teams, schedules, historical fixtures, and source records
 docs/               methodology and reproducibility details
 results/            frozen schedules, samples, probabilities, and summaries
 scripts/            validation and regeneration entry points
@@ -91,7 +104,7 @@ Two fixtures from the same home-pot/away-pot block are switched:
 (h1 -> a1, h2 -> a2)  ->  (h1 -> a2, h2 -> a1)
 ```
 
-This preserves every club's home/away degree and opponent-pot composition by construction. Each proposal must still be checked for same-association fixtures, repeated opponents, reverse duplicates, and the maximum of two opponents from any one foreign association. See [`src/fair_draw/heuristic.py`](src/fair_draw/heuristic.py).
+This preserves every club's home/away degree and opponent-pot composition by construction. Each proposal must still be checked for same-association fixtures, repeated opponents, reverse duplicates, and the maximum of two opponents from any one foreign association. In the opt-in robustness scenario it must also avoid each derived forbidden directed fixture. See [`src/fair_draw/heuristic.py`](src/fair_draw/heuristic.py).
 
 ## Status and limitations
 
@@ -100,13 +113,15 @@ This preserves every club's home/away degree and opponent-pot composition by con
 - The xPts baseline averages independently eligible opponents. It is not UEFA's proprietary sequential draw probability distribution.
 - The Elo-to-Poisson model is deliberately simple and transparent. Qualification probabilities are comparative model estimates, not betting forecasts.
 - The fairness–ceremony measure is observed slot diversity across sampled fair schedules, not exact live conditional entropy.
-- The validator omits the three-season directed-fixture repeat condition, calendar/stadium constraints, and disciplinary-points tie-breaking because the required inputs are not included.
+- The frozen baseline omits the three-season directed-fixture repeat condition; the opt-in robustness scenario adds it from the provenance-backed historical inputs in [`data/history/`](data/history/).
+- Calendar/stadium constraints and disciplinary-points tie-breaking remain outside both configurations.
 
 The full design and scope are documented in [`docs/methodology.md`](docs/methodology.md).
 
 ## References
 
-- [UEFA Champions League Regulations 2026/27, Article 16](https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/Article-16-Draw-system-league-phase-Online)
+- [UEFA Champions League Regulations 2026/27, Article 16.03](https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/Article-16-Draw-system-league-phase-Online) (retrieved 2026-08-28)
+- [UEFA 2026/27 Champions League league-phase draw procedure](https://www.uefa.com/uefachampionsleague/news/02a8-215821715a96-9a3b43fad585-1000--uefa-champions-league-league-phase-draw/) (retrieved 2026-08-28)
 - [UEFA: all 36 clubs and their 2026/27 league-phase opponents](https://www.uefa.com/uefachampionsleague/news/02a8-216cd740d41f-fd3b45ac4a0f-1000--champions-league-league-phase-draw-all-36-teams-learn-their/)
 - [Wessel and Spieksma, *Finding Fair Draws for Incomplete Round Robin Tournaments*](https://arxiv.org/abs/2607.17901)
 - [Csató et al., *Does the Draw Matter in an Incomplete Round-Robin Tournament?*](https://arxiv.org/abs/2507.15320)

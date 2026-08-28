@@ -15,6 +15,7 @@ from .core import (
     MatchModel,
     ModelConfig,
     Schedule,
+    forbidden_directed_fixtures_to_frame,
     load_instance,
     schedule_to_frame,
     validate_schedule,
@@ -182,6 +183,8 @@ def run_analysis(
     *,
     config: AnalysisConfig | None = None,
     output_directory: str | Path | None = None,
+    include_three_season_rule: bool = False,
+    history_directory: str | Path | None = None,
 ) -> dict:
     root = Path(repository_root).resolve()
     data_directory = root / "data"
@@ -193,12 +196,27 @@ def run_analysis(
     results_directory.mkdir(parents=True, exist_ok=True)
 
     config = config or AnalysisConfig()
-    instance = load_instance(data_directory)
-    model = MatchModel(instance, ModelConfig())
+    instance = load_instance(
+        data_directory,
+        include_three_season_rule=include_three_season_rule,
+        history_directory=history_directory,
+    )
+
+    if include_three_season_rule:
+        forbidden_directed_fixtures_to_frame(
+            instance.forbidden_directed_fixtures
+        ).to_csv(
+            results_directory / "forbidden_directed_fixtures_2026_27.csv",
+            index=False,
+        )
 
     official_validation = validate_schedule(instance, instance.official_schedule)
     if not official_validation.valid:
-        raise RuntimeError("Official schedule is invalid:\n" + "\n".join(official_validation.issues))
+        raise RuntimeError(
+            "Official schedule is invalid:\n"
+            + "\n".join(official_validation.issues)
+        )
+    model = MatchModel(instance, ModelConfig())
 
     run_started = time.time()
 
@@ -481,6 +499,25 @@ def run_analysis(
     fb = team_results.set_index("team").loc["Fenerbahçe"]
 
     frontier_by_cap = frontier.set_index("xpts_cap").to_dict(orient="index")
+    modeled_constraints = [
+        "eight opponents per club",
+        "one home and one away opponent from every pot",
+        "no same-association fixture",
+        "maximum two opponents from any one foreign association",
+        "no repeated or reverse fixture",
+    ]
+    not_modeled = [
+        "calendar and stadium/city clash constraints",
+        "disciplinary-points tie-breaker",
+    ]
+    if include_three_season_rule:
+        modeled_constraints.append(
+            "no directed fixture repeated with the same home team for a third "
+            "consecutive league phase"
+        )
+    else:
+        not_modeled.insert(0, "three-season directed-fixture repeat restriction")
+
     headline_results = {
         "artifact_version": "3.0",
         "configuration": {
@@ -513,18 +550,14 @@ def run_analysis(
         "scope": {
             "teams": instance.number_of_teams,
             "matches": instance.number_of_matches,
-            "modeled_constraints": [
-                "eight opponents per club",
-                "one home and one away opponent from every pot",
-                "no same-association fixture",
-                "maximum two opponents from any one foreign association",
-                "no repeated or reverse fixture",
-            ],
-            "not_modeled": [
-                "three-season directed-fixture repeat restriction",
-                "calendar and stadium/city clash constraints",
-                "disciplinary-points tie-breaker",
-            ],
+            "three_season_directed_repeat_rule_enabled": (
+                include_three_season_rule
+            ),
+            "forbidden_directed_fixture_count": len(
+                instance.forbidden_directed_fixtures
+            ),
+            "modeled_constraints": modeled_constraints,
+            "not_modeled": not_modeled,
         },
         "official": {
             "max_abs_xpts_effect": official_maximum,

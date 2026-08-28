@@ -17,11 +17,27 @@ def parse_args() -> argparse.Namespace:
         description="Validate the committed schedules, metrics, simulations, and schemas."
     )
     parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument(
+        "--results-dir",
+        type=Path,
+        default=None,
+        help="Evidence directory (default: <root>/results).",
+    )
+    parser.add_argument(
+        "--three-season-rule",
+        action="store_true",
+        help="Validate against the repeat-rule scenario instance.",
+    )
     return parser.parse_args()
 
 
 def main() -> None:
-    report = validate_frozen_results(parse_args().root)
+    args = parse_args()
+    report = validate_frozen_results(
+        args.root,
+        results_directory=args.results_dir,
+        include_three_season_rule=args.three_season_rule,
+    )
     print(json.dumps(report, indent=2, ensure_ascii=False))
 
 
