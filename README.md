@@ -1,0 +1,116 @@
+# Fair Draw for Incomplete Round-Robin Tournaments
+
+The UEFA Champions League league phase puts 36 clubs in one table, but each club plays only eight opponents. Every club receives one home and one away opponent from each of four pots. That formal symmetry does not make the realised schedules equally difficult: clubs within the same pot differ in strength, and home/away placement also matters.
+
+This repository contains a reproducible proof of concept based on the 2026/27 draw.
+
+## Research question
+
+Can schedules satisfying the core UEFA draw constraints be made materially fairer while retaining a large set of alternatives for random selection?
+
+## Approach
+
+The analysis combines:
+
+- a pre-draw ClubElo snapshot and a transparent Elo-to-Poisson match model;
+- an eligible-opponent expected-points benchmark for each club;
+- validation of pot, home/away, association, and opponent constraints;
+- a directed two-switch neighbourhood and multi-start simulated annealing;
+- constraint-preserving random valid schedule chains;
+- complete league-phase Monte Carlo simulation for Top 8, play-off, and elimination probabilities;
+- fairness-bounded schedule chains used to measure observed schedule diversity.
+
+The primary objective is minimax schedule distortion: the largest absolute difference between a club's expected points under a complete schedule and its eligible-opponent benchmark.
+
+## Headline proof-of-concept results
+
+| Metric | Official draw | Median sampled valid schedule | Best valid schedule found |
+|---|---:|---:|---:|
+| Worst absolute xPts effect | 1.121 | 1.342 | 0.123 |
+| Mean absolute xPts effect | 0.490 | — | 0.059 |
+| Worst outcome-state probability distortion | 11.24 pp | 14.98 pp | 2.29 pp |
+| Mean outcome-state probability distortion | 5.10 pp | — | 0.95 pp |
+
+The official draw was better than 87.2% of the 500 sampled valid schedules on the worst-club xPts metric. The result is therefore not that the official draw was an unusually poor random outcome. It is that the modeled constraints admit schedules with much lower distortion.
+
+Fairness-bounded sampling also retained substantial observed diversity. At a ±0.30-xPts cap, the median club/home-away/pot slot contained eight opponents and the 10th percentile contained six, although one slot was fixed in the sample. At ±0.40, the median and 10th percentile remained eight and six, and the minimum observed count rose to five.
+
+These are frozen results from the stored experiment. The reported schedule is the **best valid schedule found**, not a proven global optimum.
+
+## Reproduction
+
+Python 3.11 or later is required.
+
+```bash
+python -m venv .venv
+# Linux/macOS: source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
+```
+
+Fast validation checks the inputs, every committed sampled schedule, objective calculations, probability arrays, frozen schemas, and headline consistency:
+
+```bash
+python -m pytest
+python scripts/validate_inputs.py
+python scripts/validate_results.py
+```
+
+A deterministic smoke study writes regenerated outputs outside the frozen evidence directory:
+
+```bash
+python scripts/run_analysis.py --profile quick
+```
+
+The full profile reruns four 65,000-iteration searches, schedule sampling, and the Monte Carlo study. It is substantially more expensive:
+
+```bash
+python scripts/run_analysis.py --profile full --output-dir scratch/full_results
+```
+
+Default seeds and simulation counts are recorded in [`docs/methodology.md`](docs/methodology.md) and in the analysis configuration. Promote regenerated files into `results/` only after reviewing them; the default commands do not overwrite frozen evidence.
+
+## Repository layout
+
+```text
+data/               frozen teams, official schedule, and source record
+docs/               methodology and reproducibility details
+results/            frozen schedules, samples, probabilities, and summaries
+scripts/            validation and regeneration entry points
+src/fair_draw/      model, constraints, heuristic, sampling, and simulation code
+tests/              deterministic and frozen-evidence checks
+```
+
+The Medium article, previews, publication graphics, and figure-building code are intentionally excluded from this repository.
+
+## How the move works
+
+Two fixtures from the same home-pot/away-pot block are switched:
+
+```text
+(h1 -> a1, h2 -> a2)  ->  (h1 -> a2, h2 -> a1)
+```
+
+This preserves every club's home/away degree and opponent-pot composition by construction. Each proposal must still be checked for same-association fixtures, repeated opponents, reverse duplicates, and the maximum of two opponents from any one foreign association. See [`src/fair_draw/heuristic.py`](src/fair_draw/heuristic.py).
+
+## Status and limitations
+
+- The best schedule is a heuristic incumbent; global optimality is not certified.
+- Random comparison schedules come from constraint-preserving switch chains, not a proven uniform sample of UEFA's full feasible draw space.
+- The xPts baseline averages independently eligible opponents. It is not UEFA's proprietary sequential draw probability distribution.
+- The Elo-to-Poisson model is deliberately simple and transparent. Qualification probabilities are comparative model estimates, not betting forecasts.
+- The fairness–ceremony measure is observed slot diversity across sampled fair schedules, not exact live conditional entropy.
+- The validator omits the three-season directed-fixture repeat condition, calendar/stadium constraints, and disciplinary-points tie-breaking because the required inputs are not included.
+
+The full design and scope are documented in [`docs/methodology.md`](docs/methodology.md).
+
+## References
+
+- [UEFA Champions League Regulations 2026/27, Article 16](https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/Article-16-Draw-system-league-phase-Online)
+- [UEFA: all 36 clubs and their 2026/27 league-phase opponents](https://www.uefa.com/uefachampionsleague/news/02a8-216cd740d41f-fd3b45ac4a0f-1000--champions-league-league-phase-draw-all-36-teams-learn-their/)
+- [Wessel and Spieksma, *Finding Fair Draws for Incomplete Round Robin Tournaments*](https://arxiv.org/abs/2607.17901)
+- [Csató et al., *Does the Draw Matter in an Incomplete Round-Robin Tournament?*](https://arxiv.org/abs/2507.15320)
+
+## License and citation
+
+Code is released under the MIT License. UEFA competition data and third-party ratings remain subject to their respective owners' terms and are included for analytical reproducibility. Citation metadata is provided in [`CITATION.cff`](CITATION.cff).

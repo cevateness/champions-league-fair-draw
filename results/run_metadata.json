@@ -1,0 +1,23 @@
+{
+  "artifact_version": "3.0",
+  "frozen_evidence_status": "validated",
+  "validation_date": "2026-08-28",
+  "validation_commands": [
+    "python -m pytest",
+    "python scripts/validate_inputs.py",
+    "python scripts/validate_results.py",
+    "python scripts/run_analysis.py --profile quick"
+  ],
+  "default_full_profile": {
+    "heuristic_seeds": [102, 106, 110, 100],
+    "heuristic_iterations_per_restart": 65000,
+    "random_valid_schedules": 500,
+    "official_probability_simulations": 80000,
+    "best_probability_simulations": 80000
+  },
+  "notes": [
+    "The best schedule is a heuristic incumbent, not a certified global optimum.",
+    "Constraint-preserving schedule samples are not proven uniform.",
+    "Machine-dependent runtimes are intentionally excluded from frozen headline evidence."
+  ]
+}

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Fair Draw for Incomplete Round-Robin Tournaments"
+message: "Please cite this repository if you use its code, data preparation, or computational evidence."
+type: software
+authors:
+  - family-names: "Karaahmetoğlu"
+    given-names: "Cevat Enes"
+version: 0.3.0
+date-released: 2026-08-28
+url: "https://github.com/cevateness/champions-league-fair-draw"
+repository-code: "https://github.com/cevateness/champions-league-fair-draw"
+license: MIT
+keywords:
+  - sports scheduling
+  - Champions League
+  - fairness
+  - simulated annealing
+  - constrained randomization
+  - Monte Carlo simulation

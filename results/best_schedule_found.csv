@@ -1,0 +1,145 @@
+home_team,away_team,home_pot,away_pot
+AEK Athens,Bodø/Glimt,4,3
+AEK Athens,Paris,4,1
+AEK Athens,Roma,4,2
+AEK Athens,Slavia Praha,4,4
+Arsenal,Inter,1,1
+Arsenal,Lille,1,3
+Arsenal,Real Betis,1,2
+Arsenal,Sabah,1,4
+Aston Villa,Barcelona,2,1
+Aston Villa,LASK,2,4
+Aston Villa,Shakhtar,2,3
+Aston Villa,Sporting CP,2,2
+Atleti,AEK Athens,1,4
+Atleti,Arsenal,1,1
+Atleti,Club Brugge,1,2
+Atleti,Feyenoord,1,3
+B. Dortmund,Arsenal,2,1
+B. Dortmund,Galatasaray,2,3
+B. Dortmund,Porto,2,2
+B. Dortmund,Sabah,2,4
+Barcelona,Fenerbahçe,1,3
+Barcelona,Man United,1,2
+Barcelona,Paris,1,1
+Barcelona,Stuttgart,1,4
+Bayern München,Bodø/Glimt,1,3
+Bayern München,Como,1,4
+Bayern München,Liverpool,1,1
+Bayern München,PSV,1,2
+Bodø/Glimt,LASK,3,4
+Bodø/Glimt,Napoli,3,3
+Bodø/Glimt,Paris,3,1
+Bodø/Glimt,Real Betis,3,2
+Club Brugge,AEK Athens,2,4
+Club Brugge,B. Dortmund,2,2
+Club Brugge,Fenerbahçe,2,3
+Club Brugge,Real Madrid,2,1
+Como,Aston Villa,4,2
+Como,Real Madrid,4,1
+Como,Shakhtar,4,3
+Como,Stuttgart,4,4
+Fenerbahçe,B. Dortmund,3,2
+Fenerbahçe,Como,3,4
+Fenerbahçe,Inter,3,1
+Fenerbahçe,Villarreal,3,3
+Feyenoord,Galatasaray,3,3
+Feyenoord,Real Madrid,3,1
+Feyenoord,Roma,3,2
+Feyenoord,S. Bratislava,3,4
+Galatasaray,Arsenal,3,1
+Galatasaray,Aston Villa,3,2
+Galatasaray,Lille,3,3
+Galatasaray,Stuttgart,3,4
+Inter,Aston Villa,1,2
+Inter,Barcelona,1,1
+Inter,Galatasaray,1,3
+Inter,LASK,1,4
+LASK,Barcelona,4,1
+LASK,Lens,4,4
+LASK,Napoli,4,3
+LASK,PSV,4,2
+Leipzig,Barcelona,3,1
+Leipzig,Feyenoord,3,3
+Leipzig,PSV,3,2
+Leipzig,Sabah,3,4
+Lens,Arsenal,4,1
+Lens,Man United,4,2
+Lens,Sabah,4,4
+Lens,Villarreal,4,3
+Lille,Bodø/Glimt,3,3
+Lille,Man City,3,1
+Lille,Slavia Praha,3,4
+Lille,Sporting CP,3,2
+Liverpool,Porto,1,2
+Liverpool,Real Madrid,1,1
+Liverpool,S. Bratislava,1,4
+Liverpool,Shakhtar,1,3
+Man City,B. Dortmund,1,2
+Man City,Bayern München,1,1
+Man City,Viking,1,4
+Man City,Villarreal,1,3
+Man United,Atleti,2,1
+Man United,Bodø/Glimt,2,3
+Man United,PSV,2,2
+Man United,S. Bratislava,2,4
+Napoli,Leipzig,3,3
+Napoli,Lens,3,4
+Napoli,Liverpool,3,1
+Napoli,Man United,3,2
+PSV,Liverpool,2,1
+PSV,Roma,2,2
+PSV,Slavia Praha,2,4
+PSV,Villarreal,2,3
+Paris,Atleti,1,1
+Paris,Napoli,1,3
+Paris,Slavia Praha,1,4
+Paris,Sporting CP,1,2
+Porto,Lille,2,3
+Porto,Man United,2,2
+Porto,Paris,2,1
+Porto,Stuttgart,2,4
+Real Betis,Aston Villa,2,2
+Real Betis,Bayern München,2,1
+Real Betis,Napoli,2,3
+Real Betis,Viking,2,4
+Real Madrid,Leipzig,1,3
+Real Madrid,Lens,1,4
+Real Madrid,Man City,1,1
+Real Madrid,Roma,1,2
+Roma,Leipzig,2,3
+Roma,Lens,2,4
+Roma,Man City,2,1
+Roma,Real Betis,2,2
+S. Bratislava,Como,4,4
+S. Bratislava,Galatasaray,4,3
+S. Bratislava,Inter,4,1
+S. Bratislava,Real Betis,4,2
+Sabah,LASK,4,4
+Sabah,Lille,4,3
+Sabah,Man City,4,1
+Sabah,Porto,4,2
+Shakhtar,AEK Athens,3,4
+Shakhtar,Atleti,3,1
+Shakhtar,Club Brugge,3,2
+Shakhtar,Fenerbahçe,3,3
+Slavia Praha,Leipzig,4,3
+Slavia Praha,Liverpool,4,1
+Slavia Praha,Sporting CP,4,2
+Slavia Praha,Viking,4,4
+Sporting CP,Club Brugge,2,2
+Sporting CP,Como,2,4
+Sporting CP,Feyenoord,2,3
+Sporting CP,Inter,2,1
+Stuttgart,AEK Athens,4,4
+Stuttgart,Atleti,4,1
+Stuttgart,Club Brugge,4,2
+Stuttgart,Feyenoord,4,3
+Viking,B. Dortmund,4,2
+Viking,Bayern München,4,1
+Viking,Fenerbahçe,4,3
+Viking,S. Bratislava,4,4
+Villarreal,Bayern München,3,1
+Villarreal,Porto,3,2
+Villarreal,Shakhtar,3,3
+Villarreal,Viking,3,4

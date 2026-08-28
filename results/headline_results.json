@@ -1,0 +1,129 @@
+{
+  "artifact_version": "3.0",
+  "configuration": {
+    "home_advantage_elo": 90.0,
+    "total_expected_goals": 2.8,
+    "elo_goal_share_scale": 475.0,
+    "maximum_goals": 12,
+    "heuristic_restarts": 4,
+    "iterations_per_restart": 65000,
+    "random_valid_schedules": 500,
+    "probability_baseline_schedules": 200,
+    "simulations_per_baseline_schedule": 1500,
+    "official_simulations": 80000,
+    "best_found_simulations": 80000,
+    "fair_pool_screen_schedules": 200,
+    "screen_simulations_per_schedule": 1000,
+    "candidate_simulations": 80000,
+    "seeds": {
+      "heuristic": [102, 106, 110, 100],
+      "random_chain_base": 1000,
+      "fair_chain_rule": "int(xpts_cap * 10000)",
+      "probability_baseline_base": 10000,
+      "official_probability": 20260827,
+      "best_probability": 20260828,
+      "probability_screen_base": 30000,
+      "probability_candidate": 987654
+    }
+  },
+  "scope": {
+    "teams": 36,
+    "matches": 144,
+    "modeled_constraints": [
+      "eight opponents per club",
+      "one home and one away opponent from every pot",
+      "no same-association fixture",
+      "maximum two opponents from any one foreign association",
+      "no repeated or reverse fixture"
+    ],
+    "not_modeled": [
+      "three-season directed-fixture repeat restriction",
+      "calendar and stadium/city clash constraints",
+      "disciplinary-points tie-breaker"
+    ]
+  },
+  "official": {
+    "max_abs_xpts_effect": 1.1210200180360275,
+    "mean_abs_xpts_effect": 0.4899444050489671,
+    "max_probability_tv": 0.1123975,
+    "mean_probability_tv": 0.05103548611111105
+  },
+  "random_valid": {
+    "sample_count": 500,
+    "median_max_abs_xpts_effect": 1.3418858954240331,
+    "p05_max_abs_xpts_effect": 1.015813944669023,
+    "p95_max_abs_xpts_effect": 1.7527333626902413,
+    "fraction_better_than_official_on_max_xpts": 0.128,
+    "median_max_probability_tv": 0.14984666666666674,
+    "sampling_note": "constraint-preserving switch chains; not proven uniform"
+  },
+  "best_found": {
+    "max_abs_xpts_effect": 0.12310769161583757,
+    "mean_abs_xpts_effect": 0.05922844319361795,
+    "max_probability_tv": 0.0229458333333331,
+    "mean_probability_tv": 0.00954666666666657,
+    "global_optimality_certified": false
+  },
+  "fairness_ceremony": {
+    "cap_0_30": {
+      "xpts_cap": 0.3,
+      "n_samples": 300.0,
+      "median_distinct_opponents": 8.0,
+      "p10_distinct_opponents": 6.0,
+      "minimum_distinct_opponents": 1.0,
+      "mean_distinct_opponents": 7.618055555555555,
+      "median_changed_matches": 119.0,
+      "median_realised_max_xpts": 0.2939277414622872
+    },
+    "cap_0_40": {
+      "xpts_cap": 0.4,
+      "n_samples": 200.0,
+      "median_distinct_opponents": 8.0,
+      "p10_distinct_opponents": 6.0,
+      "minimum_distinct_opponents": 5.0,
+      "mean_distinct_opponents": 8.055555555555555,
+      "median_changed_matches": 125.0,
+      "median_realised_max_xpts": 0.3909229678502405
+    }
+  },
+  "probability_screened_candidate": {
+    "max_abs_xpts_effect": 0.2977156852467022,
+    "mean_abs_xpts_effect": 0.1332875504263386,
+    "max_probability_tv": 0.033877500000000046,
+    "mean_probability_tv": 0.015113773148148123,
+    "coarse_candidates": 200,
+    "coarse_candidates_at_or_below_4pp": 5
+  },
+  "galatasaray_fenerbahce": {
+    "galatasaray": {
+      "baseline_xpts": 10.482383384619208,
+      "official_xpts": 9.893071293565242,
+      "official_draw_effect": -0.5893120910539658,
+      "best_found_xpts": 10.416438446420358,
+      "best_found_draw_effect": -0.0659449381988501,
+      "neutral_top8": 0.0951833333333333,
+      "neutral_top24": 0.6539066666666663,
+      "official_top8": 0.07105,
+      "official_top24": 0.5949875,
+      "best_found_top8": 0.095,
+      "best_found_top24": 0.6536875,
+      "official_probability_tv": 0.0589191666666664,
+      "best_found_probability_tv": 0.0002191666666664
+    },
+    "fenerbahce": {
+      "baseline_xpts": 9.648914109631578,
+      "official_xpts": 10.32071910854106,
+      "official_draw_effect": 0.6718049989094812,
+      "best_found_xpts": 9.623689659480378,
+      "best_found_draw_effect": -0.0252244501511995,
+      "neutral_top8": 0.0600233333333333,
+      "neutral_top24": 0.5634100000000002,
+      "official_top8": 0.094075,
+      "official_top24": 0.6432875,
+      "best_found_top8": 0.0647125,
+      "best_found_top24": 0.56025,
+      "official_probability_tv": 0.0798774999999998,
+      "best_found_probability_tv": 0.0078491666666668
+    }
+  }
+}
