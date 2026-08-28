@@ -2,7 +2,11 @@ from __future__ import annotations
 
 import copy
 import json
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 from scripts.compare_three_season_robustness import (
     DECISION_MATERIAL,
@@ -12,8 +16,6 @@ from scripts.compare_three_season_robustness import (
     write_outputs,
 )
 
-
-ROOT = Path(__file__).resolve().parents[1]
 
 
 def _headlines() -> tuple[dict, dict]:
